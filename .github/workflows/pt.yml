@@ -1,0 +1,13 @@
+name: pt1-inert
+# PT-1 inert workload: no secret, no checkout, no network beyond GitHub's runner itself. Only waits on pt-env's gate.
+on:
+  workflow_dispatch: {}
+permissions: {}
+jobs:
+  pt:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    environment: pt-env
+    permissions: {}
+    steps:
+      - run: echo "PT-1 inert job ran for run ${GITHUB_RUN_ID} attempt ${GITHUB_RUN_ATTEMPT}"
